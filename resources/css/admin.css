@@ -1,0 +1,64 @@
+/* Gaya khusus Admin Panel Manis Gurih */
+.admin-sidebar {
+    width: 16rem;
+    flex-shrink: 0;
+    background: var(--color-surface-container-low);
+    border-right: 1px solid var(--color-outline-variant);
+}
+
+@media (max-width: 1023px) {
+    .admin-sidebar {
+        position: fixed;
+        inset: 0 auto 0 0;
+        z-index: 50;
+        transform: translateX(-100%);
+        transition: transform 200ms ease-out;
+        box-shadow: 0 16px 40px rgb(66 43 32 / 0.2);
+    }
+
+    .admin-sidebar.is-open {
+        transform: translateX(0);
+    }
+}
+
+.admin-nav-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.625rem 1rem;
+    border-radius: 9999px;
+    font-family: var(--font-label);
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--color-on-surface-variant);
+    transition: background-color 150ms ease-out, color 150ms ease-out;
+}
+
+.admin-nav-link:hover {
+    background: var(--color-surface-container);
+    color: var(--color-on-surface);
+}
+
+.admin-nav-link.is-active {
+    background: var(--color-primary-container);
+    color: var(--color-on-primary-container);
+    font-weight: 600;
+}
+
+.admin-nav-link.is-active .material-symbols-outlined {
+    color: var(--color-primary);
+}
+
+.stat-bar-track {
+    height: 0.5rem;
+    border-radius: 9999px;
+    background: var(--color-surface-container);
+    overflow: hidden;
+}
+
+.stat-bar-fill {
+    height: 100%;
+    border-radius: 9999px;
+    background: var(--color-primary);
+}

@@ -1,0 +1,57 @@
+/* Halaman autentikasi (Login & Register) */
+.auth-split {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr;
+}
+
+@media (min-width: 1024px) {
+    .auth-split {
+        grid-template-columns: repeat(12, minmax(0, 1fr));
+    }
+}
+
+.auth-visual {
+    background: rgb(248 213 194 / 0.55);
+    position: relative;
+    overflow: hidden;
+}
+
+.auth-visual::before {
+    content: '';
+    position: absolute;
+    width: 22rem;
+    height: 22rem;
+    border-radius: 9999px;
+    background: rgb(255 195 77 / 0.25);
+    top: -6rem;
+    right: -6rem;
+    pointer-events: none;
+}
+
+.password-wrap {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.password-wrap .input {
+    padding-right: 2.75rem;
+}
+
+.password-toggle {
+    position: absolute;
+    right: 0.75rem;
+    background: transparent;
+    border: 0;
+    color: var(--color-outline);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.25rem;
+}
+
+.password-toggle:hover {
+    color: var(--color-on-surface);
+}

@@ -1,0 +1,40 @@
+*, *::before, *::after { box-sizing: border-box; }
+
+:root {
+    --orange-1: #F79638;
+    --orange-2: #E96A2E;
+    --ink: #3b2a20;
+    --muted: #8a7767;
+}
+
+html, body { margin: 0; min-height: 100%; }
+
+body {
+    font-family: 'Outfit', sans-serif;
+    color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+}
+
+input, textarea, button { font-family: inherit; }
+
+.btn {
+    display: inline-block;
+    border: 0;
+    cursor: pointer;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 1.05rem;
+    padding: 14px 36px;
+    border-radius: 999px;
+    transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.btn-primary {
+    color: #fff;
+    background: linear-gradient(135deg, var(--orange-1), var(--orange-2));
+    box-shadow: 0 8px 20px rgba(233, 106, 46, .35);
+}
+
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 26px rgba(233, 106, 46, .45); }
+.btn-primary:active { transform: translateY(0); }
+.btn-block { width: 100%; }

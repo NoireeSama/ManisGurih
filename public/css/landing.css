@@ -1,0 +1,26 @@
+.page-plain { background: #fff; }
+
+.center-screen {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+}
+
+.center-screen.stack { flex-direction: column; gap: 28px; text-align: center; }
+
+.welcome-text { font-size: clamp(1.4rem, 3.5vw, 2.2rem); font-weight: 500; margin: 0; line-height: 1.5; }
+.hl { color: var(--orange-2); font-weight: 700; }
+
+.role-badge {
+    display: inline-block;
+    padding: 2px 16px;
+    border-radius: 999px;
+    color: #fff;
+    font-weight: 600;
+    text-transform: capitalize;
+    background: linear-gradient(135deg, var(--orange-1), var(--orange-2));
+}
+
+.role-admin { background: linear-gradient(135deg, #5b3a29, #3b2a20); }

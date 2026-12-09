@@ -1,0 +1,60 @@
+/* Gaya khusus antarmuka pelanggan (Manis Gurih) */
+.bg-playful-dots {
+    background-color: var(--color-surface);
+    background-image: radial-gradient(rgb(245 138 36 / 0.14) 1.25px, transparent 1.25px);
+    background-size: 22px 22px;
+}
+
+.product-card {
+    transition: transform 180ms ease-out, box-shadow 180ms ease-out;
+}
+
+.product-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 28px rgb(66 43 32 / 0.08);
+}
+
+.mobile-nav {
+    display: none;
+}
+
+.mobile-nav.is-open {
+    display: flex;
+}
+
+.qty-control {
+    display: inline-flex;
+    align-items: center;
+    border: 1px solid var(--color-outline-variant);
+    border-radius: 9999px;
+    background: var(--color-surface-container-lowest);
+    overflow: hidden;
+}
+
+.qty-control button {
+    width: 2.25rem;
+    height: 2.25rem;
+    border: 0;
+    background: transparent;
+    color: var(--color-on-surface);
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.qty-control button:hover {
+    background: var(--color-surface-container);
+}
+
+.qty-control input {
+    width: 3rem;
+    text-align: center;
+    border: 0;
+    background: transparent;
+    font-weight: 600;
+    font-size: 14px;
+    font-variant-numeric: tabular-nums;
+}
+
+.qty-control input:focus {
+    outline: none;
+}
