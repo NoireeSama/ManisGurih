@@ -71,7 +71,8 @@ class PembelianController extends Controller
                 HargaBahan::where('id_bahan', $b['id_bahan'])
                     ->where('id_supplier', $data['id_supplier'])
                     ->where('status_harga', 'aktif')
-                    ->update(['status_harga' => 'kedaluwarsa', 'tanggal_berakhir' => $data['tanggal']]);
+                    ->update(['status_harga' => 'kedaluwarsa',
+                              'tanggal_berakhir' => $data['tanggal']]);
                 HargaBahan::create([
                     'id_bahan' => $b['id_bahan'],
                     'id_supplier' => $data['id_supplier'],
@@ -80,13 +81,16 @@ class PembelianController extends Controller
                     'tanggal_berlaku' => $data['tanggal'],
                 ]);
 
-                $inventory->ubahStokBahan((int) $b['id_bahan'], (float) $b['jumlah'], "Pembelian #{$p->id_pembelian}");
+                $inventory->ubahStokBahan((int) $b['id_bahan'],
+                                          (float) $b['jumlah'],
+                                          "Pembelian #{$p->id_pembelian}");
             }
 
             return $p;
         });
 
-        return redirect()->route('admin.pembelian.show', $pembelian)->with('success', 'Pembelian bahan berhasil dicatat dan stok diperbarui.');
+        return redirect()->route('admin.pembelian.show', $pembelian)
+                         ->with('success', 'Pembelian bahan berhasil dicatat dan stok diperbarui.');
     }
 
     public function show(PembelianBahan $pembelian)

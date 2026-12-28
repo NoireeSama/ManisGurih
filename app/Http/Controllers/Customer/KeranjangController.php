@@ -61,6 +61,7 @@ class KeranjangController extends Controller
     {
         $this->cart->remove($produk);
 
-        return redirect()->route('keranjang.index')->with('success', "{$produk->nama_produk} dihapus dari keranjang.");
+        return redirect()->route('keranjang.index')
+                         ->with('success', "{$produk->nama_produk} dihapus dari keranjang.");
     }
 }

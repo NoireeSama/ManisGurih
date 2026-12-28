@@ -5,23 +5,29 @@
 @section('content')
     <div class="flex flex-wrap items-center justify-between gap-4">
         <div>
-            <a href="{{ route('admin.produksi.index') }}" class="font-label text-label-md text-primary-text hover:underline">&larr; Kembali</a>
+            <a href="{{ route('admin.produksi.index') }}"
+               class="font-label text-label-md text-primary-text hover:underline">&larr; Kembali
+            </a>
             <p class="font-body text-body-md text-on-surface-variant mt-1">
-                Periode: <strong>{{ $produksi->periodePo?->nama }}</strong> &bull; Tanggal: {{ tgl($produksi->tanggal_produksi) }}
+                Periode: <strong>{{ $produksi->periodePo?->nama }}</strong>
+                &bull; Tanggal: {{ tgl($produksi->tanggal_produksi) }}
             </p>
         </div>
         <div class="flex items-center gap-2">
-            <span class="badge {{ $produksi->status_produksi === 'selesai' ? 'badge-success' : ($produksi->status_produksi === 'berjalan' ? 'badge-pink' : 'badge-warning') }}">
-                Status: {{ ucfirst($produksi->status_produksi) }}
+            <span class="badge {{ $produksi->status_produksi === 'selesai' ? 'badge-success' :
+                                 ($produksi->status_produksi === 'berjalan' ? 'badge-pink' : 'badge-warning') }}">
+               Status: {{ ucfirst($produksi->status_produksi) }}
             </span>
 
             @if($produksi->status_produksi === \App\Models\Produksi::RENCANA)
-                <form method="POST" action="{{ route('admin.produksi.mulai', $produksi) }}" data-confirm="Mulai produksi dan potong stok bahan baku sekarang?">
+                <form method="POST" action="{{ route('admin.produksi.mulai', $produksi) }}"
+                      data-confirm="Mulai produksi dan potong stok bahan baku sekarang?">
                     @csrf
                     <button type="submit" class="btn btn-primary btn-sm">Mulai Produksi &amp; Potong Bahan</button>
                 </form>
             @elseif($produksi->status_produksi === \App\Models\Produksi::BERJALAN)
-                <form method="POST" action="{{ route('admin.produksi.selesai', $produksi) }}" data-confirm="Tandai produksi selesai dan pesanan siap diambil?">
+                <form method="POST" action="{{ route('admin.produksi.selesai', $produksi) }}"
+                      data-confirm="Tandai produksi selesai dan pesanan siap diambil?">
                     @csrf
                     <button type="submit" class="btn btn-primary btn-sm">Selesaikan Produksi</button>
                 </form>
@@ -36,12 +42,16 @@
                 <div class="flex justify-between py-2 border-b border-outline-variant last:border-0">
                     <div>
                         <p class="font-title text-title-sm">{{ $row['produk']?->nama_produk }}</p>
-                        <p class="text-body-sm text-on-surface-variant">{{ $row['produk']?->resep ? 'Resep: ' . $row['produk']->resep->nama_resep : 'Belum ada resep' }}</p>
+                        <p class="text-body-sm text-on-surface-variant">
+                            {{ $row['produk']?->resep ? 'Resep: ' . $row['produk']->resep->nama_resep : 'Belum ada resep' }}
+                        </p>
                     </div>
                     <span class="font-headline text-title-md tabular-nums">{{ $row['jumlah'] }} pcs</span>
                 </div>
             @empty
-                <p class="text-body-md text-on-surface-variant">Belum ada pesanan Pre-Order yang dibayar pada periode ini.</p>
+                <p class="text-body-md text-on-surface-variant">
+                    Belum ada pesanan Pre-Order yang dibayar pada periode ini.
+                </p>
             @endforelse
         </section>
 
@@ -64,11 +74,17 @@
                                 <td class="font-title text-title-sm">{{ $k['bahan']->nama_bahan }}</td>
                                 <td class="num">{{ angka($k['dibutuhkan']) }} {{ $k['bahan']->satuan_default }}</td>
                                 <td class="num">{{ angka($k['tersedia']) }} {{ $k['bahan']->satuan_default }}</td>
-                                <td class="num text-error-text font-semibold">{{ $k['kurang'] > 0 ? angka($k['kurang']) . ' ' . $k['bahan']->satuan_default : '-' }}</td>
-                                <td><span class="badge {{ $k['cukup'] ? 'badge-success' : 'badge-error' }}">{{ $k['cukup'] ? 'Cukup' : 'Kurang' }}</span></td>
+                                <td class="num text-error-text font-semibold">
+                                    {{ $k['kurang'] > 0 ? angka($k['kurang']) . ' ' . $k['bahan']->satuan_default : '-' }}
+                                </td>
+                                <td><span class="badge {{ $k['cukup'] ? 'badge-success' : 'badge-error' }}">
+                                    {{ $k['cukup'] ? 'Cukup' : 'Kurang' }}
+                                </span></td>
                             </tr>
                         @empty
-                            <tr><td colspan="5" class="text-center text-on-surface-variant py-6">Tidak ada kebutuhan bahan yang dapat dihitung.</td></tr>
+                            <tr><td colspan="5" class="text-center text-on-surface-variant py-6">
+                                Tidak ada kebutuhan bahan yang dapat dihitung.
+                            </td></tr>
                         @endforelse
                     </tbody>
                 </table>
@@ -86,7 +102,9 @@
                         @foreach($produksi->penggunaan as $pg)
                             <tr>
                                 <td>{{ $pg->bahan?->nama_bahan }}</td>
-                                <td class="num font-semibold">{{ angka($pg->jumlah_dipakai) }} {{ $pg->bahan?->satuan_default }}</td>
+                                <td class="num font-semibold">
+                                    {{ angka($pg->jumlah_dipakai) }} {{ $pg->bahan?->satuan_default }}
+                                </td>
                                 <td>{{ tgl($pg->waktu, 'd M Y H:i') }}</td>
                             </tr>
                         @endforeach
