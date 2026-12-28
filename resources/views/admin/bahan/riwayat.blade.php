@@ -23,12 +23,15 @@
                     @forelse($riwayat as $r)
                         <tr>
                             <td>{{ tgl($r->waktu, 'd M Y H:i') }}</td>
-                            <td><span class="badge {{ $r->jenis_perubahan === 'masuk' ? 'badge-success' : 'badge-warning' }}">{{ ucfirst($r->jenis_perubahan) }}</span></td>
+                            <td><span class="badge {{ $r->jenis_perubahan === 'masuk' ? 'badge-success' : 'badge-warning' }}">
+                                {{ ucfirst($r->jenis_perubahan) }}</span></td>
                             <td class="num font-semibold">{{ angka($r->jumlah) }} {{ $bahan->satuan_default }}</td>
                             <td>{{ $r->keterangan }}</td>
                         </tr>
                     @empty
-                        <tr><td colspan="4" class="text-center text-on-surface-variant py-6">Belum ada riwayat perubahan stok.</td></tr>
+                        <tr>
+                            <td colspan="4" class="text-center text-on-surface-variant py-6">Belum ada riwayat perubahan stok.</td>
+                        </tr>
                     @endforelse
                 </tbody>
             </table>

@@ -77,7 +77,9 @@ class User extends Authenticatable
     public function getInitialsAttribute(): string
     {
         $parts = preg_split('/\s+/', trim($this->name)) ?: [];
-        $initials = collect($parts)->take(2)->map(fn ($p) => mb_strtoupper(mb_substr($p, 0, 1)))->implode('');
+        $initials = collect($parts)->take(2)
+                                   ->map(fn ($p) => mb_strtoupper(mb_substr($p, 0, 1)))
+                                   ->implode('');
 
         return $initials ?: 'U';
     }

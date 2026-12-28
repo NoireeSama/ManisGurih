@@ -30,7 +30,8 @@
                             <td>
                                 <div class="flex gap-2">
                                     <a href="{{ route('admin.supplier.edit', $s) }}" class="btn btn-outline btn-sm">Edit</a>
-                                    <form method="POST" action="{{ route('admin.supplier.destroy', $s) }}" data-confirm="Hapus supplier ini?">
+                                    <form method="POST" action="{{ route('admin.supplier.destroy', $s) }}"
+                                          data-confirm="Hapus supplier ini?">
                                         @csrf @method('DELETE')
                                         <button type="submit" class="btn btn-danger btn-sm">Hapus</button>
                                     </form>

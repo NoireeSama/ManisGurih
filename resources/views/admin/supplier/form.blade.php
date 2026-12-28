@@ -4,13 +4,16 @@
 
 @section('content')
     <div class="card p-6 max-w-2xl">
-        <form method="POST" action="{{ $supplier->exists ? route('admin.supplier.update', $supplier) : route('admin.supplier.store') }}" class="flex flex-col gap-4">
+        <form method="POST"
+              action="{{ $supplier->exists ? route('admin.supplier.update', $supplier) : route('admin.supplier.store') }}"
+              class="flex flex-col gap-4">
             @csrf
             @if($supplier->exists) @method('PUT') @endif
 
             <div class="field">
                 <label for="nama_supplier">Nama Supplier</label>
-                <input id="nama_supplier" type="text" name="nama_supplier" value="{{ old('nama_supplier', $supplier->nama_supplier) }}" class="input" required>
+                <input id="nama_supplier" type="text" name="nama_supplier"
+                       value="{{ old('nama_supplier', $supplier->nama_supplier) }}" class="input" required>
             </div>
             <div class="field">
                 <label for="no_hp">No. HP</label>
@@ -18,7 +21,9 @@
             </div>
             <div class="field">
                 <label for="alamat">Alamat</label>
-                <textarea id="alamat" name="alamat" rows="2" class="textarea">{{ old('alamat', $supplier->alamat) }}</textarea>
+                <textarea id="alamat" name="alamat" rows="2" class="textarea">
+                    {{ old('alamat', $supplier->alamat) }}
+                </textarea>
             </div>
 
             <div class="flex gap-3 pt-2">

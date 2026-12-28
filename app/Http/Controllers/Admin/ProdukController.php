@@ -37,7 +37,7 @@ class ProdukController extends Controller
         $kategori = Kategori::orderBy('nama_kategori')->get();
         $resep = Resep::orderBy('nama_resep')->get();
 
-        return view('admin.produk.form', ['produk' => new Produk(['aktif' => true, 'jenis_penjualan' => Produk::READY]), 'kategori' => $kategori, 'resep' => $resep]);
+        return view('admin.produk.form',['produk' => new Produk(['aktif' => true, 'jenis_penjualan' => Produk::READY]), 'kategori' => $kategori, 'resep' => $resep]);
     }
 
     public function store(Request $request)
@@ -67,6 +67,10 @@ class ProdukController extends Controller
     {
         $data = $this->validasi($request);
         $data['aktif'] = $request->boolean('aktif');
+
+        if ($data['nama_produk'] !== $produk->nama_produk) {
+            $data['slug'] = $this->slugUnik($data['nama_produk'], $produk->id_produk);
+        }
 
         if ($request->hasFile('gambar')) {
             if ($produk->gambar) {
@@ -114,12 +118,14 @@ class ProdukController extends Controller
         ]);
     }
 
-    private function slugUnik(string $nama): string
+    private function slugUnik(string $nama, ?int $kecualiId = null): string
     {
         $base = Str::slug($nama) ?: 'produk';
         $slug = $base;
         $i = 1;
-        while (Produk::where('slug', $slug)->exists()) {
+        while (Produk::where('slug', $slug)
+            ->when($kecualiId, fn ($q) => $q->where('id_produk', '!=', $kecualiId))
+            ->exists()) {
             $slug = "{$base}-" . (++$i);
         }
 
